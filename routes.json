@@ -1,5 +1,5 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-29",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -455,6 +455,12 @@
     "name": "Eindhoven",
     "airports": [
      "EIN"
+    ]
+   },
+   "HRG": {
+    "name": "Hurghada",
+    "airports": [
+     "HRG"
     ]
    },
    "IST": {
@@ -2298,6 +2304,12 @@
      "BRI"
     ]
    },
+   "BIO": {
+    "name": "Bilbao",
+    "airports": [
+     "BIO"
+    ]
+   },
    "BHX": {
     "name": "Birmingham",
     "airports": [
@@ -3009,8 +3021,7 @@
    "WAW": {
     "name": "Varșovia",
     "airports": [
-     "WAW",
-     "WMI"
+     "WAW"
     ]
    },
    "VIE": {
@@ -4327,12 +4338,6 @@
     "name": "Marseille",
     "airports": [
      "MRS"
-    ]
-   },
-   "MIA": {
-    "name": "Miami",
-    "airports": [
-     "MIA"
     ]
    },
    "MBA": {
