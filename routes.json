@@ -1,5 +1,5 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -210,6 +210,12 @@
      "MAD"
     ]
    },
+   "AGP": {
+    "name": "Malaga",
+    "airports": [
+     "AGP"
+    ]
+   },
    "FMM": {
     "name": "Memmingen / Munich West",
     "airports": [
@@ -402,6 +408,12 @@
    }
   },
   "IAS": {
+   "AYT": {
+    "name": "Antalya",
+    "airports": [
+     "AYT"
+    ]
+   },
    "BCN": {
     "name": "Barcelona",
     "airports": [
