@@ -1,5 +1,5 @@
 {
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -24,12 +24,6 @@
     "name": "Antalya",
     "airports": [
      "AYT"
-    ]
-   },
-   "ARW": {
-    "name": "ARW",
-    "airports": [
-     "ARW"
     ]
    },
    "ATH": {
@@ -1415,12 +1409,6 @@
     "name": "Dublin",
     "airports": [
      "DUB"
-    ]
-   },
-   "NRN": {
-    "name": "Dusseldorf",
-    "airports": [
-     "NRN"
     ]
    },
    "EDI": {
