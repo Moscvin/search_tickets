@@ -185,7 +185,17 @@ def window_token(start: dt.date, end: dt.date) -> str:
     return f"{start:%Y%m%d}{end:%Y%m%d}"
 
 
+def parse_fixed(token: str) -> tuple[dt.date, dt.date] | None:
+    """Date fixe: „D” + plecare + întoarcere (ex. D2027010720270112)."""
+    if not re.fullmatch(r"D\d{16}", token):
+        return None
+    return dt.datetime.strptime(token[1:9], "%Y%m%d").date(), dt.datetime.strptime(token[9:], "%Y%m%d").date()
+
+
 def parse_window(token: str) -> tuple[dt.date, dt.date] | None:
+    fixed = parse_fixed(token)
+    if fixed:  # plecarea e o singură zi
+        return fixed[0], fixed[0]
     if not re.fullmatch(r"\d{16}", token):
         return None
     return dt.datetime.strptime(token[:8], "%Y%m%d").date(), dt.datetime.strptime(token[8:], "%Y%m%d").date()
@@ -197,6 +207,8 @@ def default_window() -> tuple[dt.date, dt.date]:
 
 def window_label(start: dt.date, end: dt.date) -> str:
     """„aprilie – octombrie 2027”, „mai 2027” sau „16.10.2026 – 30.11.2026”."""
+    if start == end:
+        return f"{start:%d.%m.%Y}"
     whole_months = start.day == 1 or start == st.TODAY
     if whole_months and end == month_end(end):
         first = f"{MONTHS[start.month - 1]}" + ("" if start.year == end.year else f" {start.year}")
@@ -391,9 +403,13 @@ def search_route(s, origins: list[str], destinations: list[str], min_days: int, 
 
 def pick(trips: list, limit: int) -> list:
     """Cele mai ieftine variante, câte una pe pereche de date (lista e deja sortată după preț)."""
+    fixed = st.FIRST_OUTBOUND == st.LAST_OUTBOUND and st.TRIP_MIN_DAYS == st.TRIP_MAX_DAYS
     seen, shown = set(), []
     for t in trips:
         key = (t.out.date, t.back.date if t.back else t.out.return_date)
+        if fixed:  # date fixe: aceleași date, deci arătăm combinațiile diferite de companii și aeroporturi
+            key = (t.out.airline, t.out.origin, t.out.destination,
+                   *((t.back.airline, t.back.origin, t.back.destination) if t.back else ()))
         if key not in seen:
             seen.add(key)
             shown.append(t)
@@ -909,7 +925,12 @@ class Session:
         elif parts[0] == "y":
             self.edit(msg, *menu_country_cities(self.catalog, parts[1], parts[2], token))
         elif parts[0] == "c":
-            self.edit(msg, *menu_days(self.catalog, parts[1], parts[2], token))
+            fixed = parse_fixed(token)
+            if fixed:  # date fixe: zilele sunt deja știute
+                n = (fixed[1] - fixed[0]).days
+                self.edit(msg, *menu_passengers(self.catalog, parts[1], parts[2], n, n, False, token))
+            else:
+                self.edit(msg, *menu_days(self.catalog, parts[1], parts[2], token))
         elif parts[0] == "x":
             self.edit(msg, *menu_passengers(self.catalog, parts[1], parts[2], int(parts[3]), int(parts[4]),
                                             parts[5] == "1", token))

@@ -119,6 +119,7 @@ const HELP =
   "• <code>Iași - Milano 3-5 zile 2 luni</code>\n" +
   "• <code>Chișinău - Roma 5 zile peste 6-12 luni</code>\n" +
   "• <code>Chișinău - oriunde weekend 2 persoane</code>\n\n" +
+  "📌 Date fixe: scrie <code>7.01-12.01</code> sau <code>7 ianuarie - 12 ianuarie</code>, apoi alegi ruta.\n\n" +
   "Caut doar zboruri directe, dus-întors, la toate companiile (Wizz Air, Ryanair, FlyOne, HiSky, SkyUp " +
   "și restul prin Kiwi.com).";
 
@@ -141,15 +142,60 @@ function dmy(d) { return `${pad(d.getUTCDate())}.${pad(d.getUTCMonth() + 1)}.${d
 
 function windowToken(start, end) { return ymd(start) + ymd(end); } // 16 cifre, ex. 2027040120271031
 
+// Date fixe: „D” + plecare + întoarcere (ex. D2027010720270112); intervalul de plecare e o singură zi
+const fixedToken = (out, back) => "D" + ymd(out) + ymd(back);
+const ymdDate = (s) => utcDate(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8));
+
+function parseFixed(token) {
+  if (!/^D\d{16}$/.test(token || "")) return null;
+  return [ymdDate(token.slice(1, 9)), ymdDate(token.slice(9))];
+}
+
+function fixedDays(token) {
+  const f = parseFixed(token);
+  return f ? Math.round((f[1] - f[0]) / 86400000) : null;
+}
+
 function parseWindow(token) {
+  const f = parseFixed(token);
+  if (f) return [f[0], f[0]];
   if (!/^\d{16}$/.test(token || "")) return null;
-  const p = (s) => utcDate(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8));
-  return [p(token.slice(0, 8)), p(token.slice(8))];
+  return [ymdDate(token.slice(0, 8)), ymdDate(token.slice(8))];
+}
+
+// „7.01-12.01”, „07.01.2027 - 12.01.2027”, „7 ianuarie - 12 ianuarie”, „7-12 ian” → [plecare, întoarcere]
+function parseFixedDates(text) {
+  const t = text.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const monthOf = (w) => { const i = MONTHS_SHORT.indexOf(w.slice(0, 3)); return i < 0 ? null : i + 1; };
+  let a, b; // [zi, lună, an|null]
+  let m = t.match(/^(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?\s*(?:-|–|—|pana la|pana|la)\s*(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?$/);
+  if (m) { a = [+m[1], +m[2], m[3]]; b = [+m[4], +m[5], m[6]]; }
+  if (!m) {
+    m = t.match(/^(\d{1,2})\s*([a-z]+)?\s*(\d{4})?\s*(?:-|–|—|pana la|pana|la)\s*(\d{1,2})\s*([a-z]+)\s*(\d{4})?$/);
+    if (!m) return null;
+    const mb = monthOf(m[5]);
+    const ma = m[2] ? monthOf(m[2]) : mb;
+    if (!ma || !mb) return null;
+    a = [+m[1], ma, m[3]]; b = [+m[4], mb, m[6]];
+  }
+  const t0 = today();
+  const year = (y) => (y ? (y.length === 2 ? 2000 + +y : +y) : null);
+  const make = ([d, mo, y], from) => {
+    let date = utcDate(year(y) ?? from.getUTCFullYear(), mo - 1, d);
+    if (date.getUTCDate() !== d || date.getUTCMonth() !== mo - 1) return null; // ex. 31.02
+    if (!y && date < from) date = utcDate(date.getUTCFullYear() + 1, mo - 1, d);
+    return date;
+  };
+  const out = make(a, t0);
+  const back = out && make(b, out);
+  if (!out || !back) return null;
+  return [out, back];
 }
 
 function defaultWindow() { const t = today(); return [t, addDays(t, DAYS_AHEAD)]; }
 
 function windowLabel(start, end) {
+  if (same(start, end)) return dmy(start);
   const wholeMonths = start.getUTCDate() === 1 || same(start, today());
   if (wholeMonths && same(end, monthEnd(end))) {
     const first = MONTHS[start.getUTCMonth()] +
@@ -197,8 +243,10 @@ function monthButtons(first, last, data) {
 function menuFromMonth() {
   const t = today();
   const keyboard = monthButtons(t, addMonths(t, MONTHS_AHEAD), (d) => `F:${ymd(d).slice(0, 6)}`);
+  keyboard.push([button("📌 Date fixe (ex. 7–12 ianuarie)", "D")]);
   return ["📅 <b>Din ce lună vrei să pleci?</b>\n" +
-    "Apoi alegi până în ce lună. Poți scrie și numărul de zile de azi încolo (ex. <code>45</code>).", keyboard];
+    "Apoi alegi până în ce lună. Poți scrie și numărul de zile de azi încolo (ex. <code>45</code>).\n" +
+    "Sau scrie direct datele fixe: <code>7.01-12.01</code>.", keyboard];
 }
 
 function menuToMonth(firstMonth) {
@@ -211,7 +259,14 @@ function menuToMonth(firstMonth) {
     keyboard];
 }
 
-const windowHeader = (token) => `📅 Plecare: ${windowLabel(...parseWindow(token))}\n`;
+function fixedLabel(token) {
+  const [out, back] = parseFixed(token);
+  return `${dmy(out)} → ${dmy(back)} (${fixedDays(token)} zile)`;
+}
+
+const windowHeader = (token) => parseFixed(token)
+  ? `📌 Date fixe: ${fixedLabel(token)}\n`
+  : `📅 Plecare: ${windowLabel(...parseWindow(token))}\n`;
 
 function menuOrigins(token) {
   const keyboard = [...rows(ORIGINS.map((o) => button(originName(o), `o:${o}:${token}`)), 3),
@@ -283,7 +338,9 @@ function menuDays(catalog, origin, place, token) {
 function menuPassengers(catalog, origin, place, lo, hi, weekend, token) {
   const keyboard = rows(PAX_OPTIONS.map(([label, a, c]) =>
     button(label, `s:${origin}:${place}:${lo}:${hi}:${weekend ? 1 : 0}${a}${c}:${token}`)), 2);
-  keyboard.push([button("◀️ Alte zile", `c:${origin}:${place}:${token}`)]);
+  keyboard.push(parseFixed(token)
+    ? [button("◀️ Alt oraș destinație", `o:${origin}:${token}`)]
+    : [button("◀️ Alte zile", `c:${origin}:${place}:${token}`)]);
   return [windowHeader(token) + `✈️ <b>${originName(origin)} → ${esc(placeName(catalog, origin, place))}</b>, ` +
     `${describeDays(lo, hi, weekend)}\nCâte persoane zboară?`, keyboard];
 }
@@ -334,8 +391,22 @@ async function loadCatalog(env) {
 
 // --------------------------------------------------------------------------- mesaje și butoane
 
+const FIXED_HELP = "📌 <b>Date fixe</b>\nScrie data plecării și a întoarcerii, de exemplu:\n" +
+  "• <code>7.01-12.01</code>\n• <code>7 ianuarie - 12 ianuarie</code>\n• <code>28.02.2027 - 5.03.2027</code>\n\n" +
+  "Caut cele mai ieftine bilete exact pe aceste date.";
+
 async function onMessage(env, text) {
   const clean = text.trim();
+  const fixed = parseFixedDates(clean);
+  if (fixed) {
+    const [out, back] = fixed;
+    const days = Math.round((back - out) / 86400000);
+    const t = today();
+    if (out <= t) return send(env, "Data plecării trebuie să fie în viitor.\n\n" + FIXED_HELP);
+    if (days < 1 || days > 30) return send(env, "Întoarcerea trebuie să fie la 1–30 de zile după plecare.\n\n" + FIXED_HELP);
+    if (out > addDays(t, 365)) return send(env, "Pot căuta doar în următorul an.\n\n" + FIXED_HELP);
+    return send(env, ...menuOrigins(fixedToken(out, back)));
+  }
   const days = clean.match(/^(\d{1,3})\s*(zile|z)?$/i);
   if (days) { // perioada scrisă de mână: „45” de zile de azi
     const n = +days[1];
@@ -359,6 +430,7 @@ async function onCallback(env, cb) {
   const parts = data.split(":");
   const token = parseWindow(parts[parts.length - 1]) ? parts[parts.length - 1] : windowToken(...defaultWindow());
   if (data === "start") return edit(env, msg, ...menuFromMonth());
+  if (data === "D") return edit(env, msg, FIXED_HELP, [[button("◀️ Înapoi", "start")]]);
   if (parts[0] === "F") return edit(env, msg, ...menuToMonth(parts[1]));
   if (parts[0] === "W") return edit(env, msg, ...menuOrigins(token));
 
@@ -367,7 +439,11 @@ async function onCallback(env, cb) {
   if (parts[0] === "p") return edit(env, msg, ...menuDestinations(catalog, parts[1], +parts[2], token));
   if (parts[0] === "k") return edit(env, msg, ...menuCountries(catalog, parts[1], +parts[2], token));
   if (parts[0] === "y") return edit(env, msg, ...menuCountryCities(catalog, parts[1], parts[2], token));
-  if (parts[0] === "c") return edit(env, msg, ...menuDays(catalog, parts[1], parts[2], token));
+  if (parts[0] === "c") {
+    const n = fixedDays(token); // date fixe: zilele sunt deja știute, sărim peste meniul de zile
+    if (n !== null) return edit(env, msg, ...menuPassengers(catalog, parts[1], parts[2], n, n, false, token));
+    return edit(env, msg, ...menuDays(catalog, parts[1], parts[2], token));
+  }
   if (parts[0] === "x") {
     return edit(env, msg, ...menuPassengers(catalog, parts[1], parts[2], +parts[3], +parts[4], parts[5] === "1", token));
   }
@@ -376,7 +452,8 @@ async function onCallback(env, cb) {
     const opts = parts.length > 6 ? optionsFromCode(parts[5]) : optionsFromCode("");
     const wait = place === ANYWHERE ? "3–10 minute" : "1–2 minute";
     await edit(env, msg, `🔎 Caut <b>${originName(origin)} → ${esc(placeName(catalog, origin, place))}</b>, ` +
-      `${describeDays(+lo, +hi, opts.weekend)}, ${people(opts)}, plecare ${windowLabel(...parseWindow(token))}... ` +
+      `${describeDays(+lo, +hi, opts.weekend)}, ${people(opts)}, ` +
+      `${parseFixed(token) ? "date fixe " + fixedLabel(token) : "plecare " + windowLabel(...parseWindow(token))}... ` +
       `durează ${wait}.`);
     return dispatch(env, "search_request.yml", { button: data });
   }
