@@ -148,6 +148,8 @@ class Flight:
     return_date: str = ""  # setat doar pentru oferte dus-întors vândute împreună (Kiwi, Aviasales)
     time: str = ""  # ora plecării (HH:MM), dacă sursa o dă
     return_time: str = ""  # ora plecării întoarcerii, pentru ofertele dus-întors
+    arrive: str = ""  # sosirea la destinație, YYYY-MM-DDTHH:MM (ora locală), dacă sursa o dă
+    return_arrive: str = ""  # sosirea întoarcerii acasă, pentru ofertele dus-întors
 
     @property
     def outbound(self) -> bool:
@@ -554,8 +556,8 @@ KIWI_QUERY = """query SearchReturnItinerariesQuery($search: SearchReturnInput, $
     ... on Itineraries { itineraries { ... on ItineraryReturn {
       price { amount }
       outbound { sectorSegments { segment { source { localTime station { code } }
-        destination { station { code city { name } } } carrier { name } } } }
-      inbound { sectorSegments { segment { source { localTime station { code } } carrier { name } } } }
+        destination { localTime station { code city { name } } } carrier { name } } } }
+      inbound { sectorSegments { segment { source { localTime station { code } } destination { localTime station { code } } carrier { name } } } }
       bookingOptions { edges { node { bookingUrl } } }
     } } }
     ... on AppError { error: message }
@@ -651,6 +653,8 @@ def search_kiwi(s: requests.Session, rates: dict, names: dict) -> list[Flight]:
                     direct=len(out) == 1 and len(back) == 1,
                     return_date=back[0]["source"]["localTime"][:10],
                     return_time=back[0]["source"]["localTime"][11:16],
+                    arrive=out[-1]["destination"]["localTime"][:16],
+                    return_arrive=back[-1]["destination"]["localTime"][:16],
                 ))
             time.sleep(0.5)
     log.info("Kiwi: %d oferte dus-întors", len(flights))
@@ -663,7 +667,7 @@ KIWI_ONEWAY_QUERY = """query SearchOnewayItinerariesQuery($search: SearchOnewayI
     ... on Itineraries { itineraries { ... on ItineraryOneWay {
       price { amount }
       sector { sectorSegments { segment { source { localTime station { code } }
-        destination { station { code city { name } } } carrier { name } } } }
+        destination { localTime station { code city { name } } } carrier { name } } } }
       bookingOptions { edges { node { bookingUrl } } }
     } } }
     ... on AppError { error: message }
@@ -697,7 +701,7 @@ def search_kiwi_oneway(s: requests.Session, rates: dict, names: dict) -> list[Fl
                            **({"maxStopsCount": 0} if DIRECT_ONLY else {})},
                 "options": {"sortBy": "PRICE", "currency": "eur", "locale": "en", "market": "md",
                             "partner": "skypicker", "partnerMarket": "md", "storeSearch": False,
-                            "searchStrategy": "REDUCED", "abTestInput": {}},
+                            "abTestInput": {}},
             }
             try:
                 r = s.post("https://api.skypicker.com/umbrella/v2/graphql?featureName=SearchOnewayItinerariesQuery",
@@ -720,6 +724,7 @@ def search_kiwi_oneway(s: requests.Session, rates: dict, names: dict) -> list[Fl
                 flights.append(Flight(
                     airline=" + ".join(carriers) + " (Kiwi)", origin=home, destination=arrival["code"],
                     date=segs[0]["source"]["localTime"][:10], home=home, time=segs[0]["source"]["localTime"][11:16],
+                    arrive=segs[-1]["destination"]["localTime"][:16],
                     price_eur=round(to_eur(float(it["price"]["amount"]), "EUR", rates) / passengers(), 2),
                     link="https://www.kiwi.com" + edges[0]["node"]["bookingUrl"],
                     direct=len(segs) == 1,
@@ -809,6 +814,7 @@ def search_polaris(s: requests.Session, rates: dict, names: dict) -> list[Flight
             found.append(Flight(
                 airline="Polaris", origin=f["fromcode"], destination=f["tocode"],
                 date=f["STD"][:10].replace("/", "-"), home="RMO", time=f["STD"][11:16], price_eur=min(prices),
+                arrive=f["STA"][:10].replace("/", "-") + "T" + f["STA"][11:16],
                 link=f["deeplink"], direct=f.get("flighttype") == "Direct",
             ))
         return found
@@ -905,9 +911,18 @@ def fmt_date(iso: str, clock: str = "") -> str:
     return f"{d:%d.%m} ({WEEKDAYS[d.weekday()]})" + (f" {clock}" if clock else "")
 
 
+def when(iso_date: str, dep: str, arrive: str = "") -> str:
+    """„06.03 (Sâ) 05:45 → 07:45”; „+1” dacă sosirea e a doua zi."""
+    text = fmt_date(iso_date, dep)
+    if arrive:
+        nxt = " +1" if arrive[:10] > iso_date else ""
+        text += f" → {arrive[11:16]}{nxt}"
+    return text
+
+
 def leg_line(arrow: str, f: Flight) -> str:
     stop = "" if f.direct else " · cu escală"
-    return (f"   {arrow} {fmt_date(f.date, f.time)} · {f.origin} → {f.destination} · {html.escape(f.airline)}{stop} · "
+    return (f"   {arrow} {when(f.date, f.time, f.arrive)} · {f.origin} → {f.destination} · {html.escape(f.airline)}{stop} · "
             f"€{f.price_eur:.0f} · "
             f"<a href=\"{html.escape(f.link)}\">bilet</a>")
 
@@ -935,8 +950,8 @@ def trip_lines(top: list[Trip], previous: dict) -> list[str]:
                 line += f"\n   🔗 <a href=\"{html.escape(t.link)}\">Rezervă dus-întors</a>"
         else:
             stop = "" if t.out.direct else " · cu escală"
-            line += (f"   🛫 {fmt_date(t.out.date, t.out.time)} · {t.home} → {t.out.airport}\n"
-                     f"   🛬 {fmt_date(t.out.return_date, t.out.return_time)} · {t.out.airport} → {t.home}\n"
+            line += (f"   🛫 {when(t.out.date, t.out.time, t.out.arrive)} · {t.home} → {t.out.airport}\n"
+                     f"   🛬 {when(t.out.return_date, t.out.return_time, t.out.return_arrive)} · {t.out.airport} → {t.home}\n"
                      f"   ✈️ {html.escape(t.out.airline)}{stop}\n"
                      f"   🔗 <a href=\"{html.escape(t.out.link)}\">Rezervă</a>")
         lines.append(line)
