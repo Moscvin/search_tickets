@@ -168,7 +168,7 @@ function parseFixedDates(text) {
   const t = text.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const monthOf = (w) => { const i = MONTHS_SHORT.indexOf(w.slice(0, 3)); return i < 0 ? null : i + 1; };
   let a, b; // [zi, lună, an|null]
-  let m = t.match(/^(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?\s*(?:-|–|—|pana la|pana|la)\s*(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?$/);
+  let m = t.match(/^(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?\s*(?:-|–|—|pana la|pana|la)\s*(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?$/);
   if (m) { a = [+m[1], +m[2], m[3]]; b = [+m[4], +m[5], m[6]]; }
   if (!m) {
     m = t.match(/^(\d{1,2})\s*([a-z]+)?\s*(\d{4})?\s*(?:-|–|—|pana la|pana|la)\s*(\d{1,2})\s*([a-z]+)\s*(\d{4})?$/);
