@@ -441,7 +441,7 @@ def oneway_line(i: int, f) -> str:
     total = f.price_eur * st.passengers()
     return (f"{i}. <b>{html.escape(st.ORIGIN_NAMES.get(f.home, f.home))} → "
             f"{html.escape(st.city_name(f.place, st.AIRPORT_NAMES))}</b> — <b>€{total:.0f}</b> · "
-            f"{st.fmt_date(f.date)} · {html.escape(f.airline)} · "
+            f"{st.fmt_date(f.date, f.time)} · {html.escape(f.airline)} · "
             f"<a href=\"{html.escape(f.link)}\">bilet</a>")
 
 

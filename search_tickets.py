@@ -146,6 +146,8 @@ class Flight:
     home: str  # aeroportul de plecare al călătoriei (RMO / IAS / OTP)
     direct: bool = True
     return_date: str = ""  # setat doar pentru oferte dus-întors vândute împreună (Kiwi, Aviasales)
+    time: str = ""  # ora plecării (HH:MM), dacă sursa o dă
+    return_time: str = ""  # ora plecării întoarcerii, pentru ofertele dus-întors
 
     @property
     def outbound(self) -> bool:
@@ -268,9 +270,10 @@ def search_wizzair(s: requests.Session, rates: dict, names: dict) -> list[Flight
                         if not price.get("amount") or f.get("priceType") == "soldOut":
                             continue
                         date = f["departureDate"][:10]
+                        clock = ((f.get("departureDates") or [""])[0] or "")[11:16]
                         org, dst = f["departureStation"], f["arrivalStation"]
                         flights.append(Flight(
-                            airline="Wizz Air", origin=org, destination=dst, date=date, home=home,
+                            airline="Wizz Air", origin=org, destination=dst, date=date, home=home, time=clock,
                             price_eur=to_eur(price["amount"], price["currencyCode"], rates),
                             link=wizz_link(org, dst, date),
                         ))
@@ -641,12 +644,13 @@ def search_kiwi(s: requests.Session, rates: dict, names: dict) -> list[Flight]:
                 carriers = list(dict.fromkeys(seg["carrier"]["name"] for seg in out + back))
                 flights.append(Flight(
                     airline=" + ".join(carriers) + " (Kiwi)", origin=home, destination=arrival["code"],
-                    date=out[0]["source"]["localTime"][:10], home=home,
+                    date=out[0]["source"]["localTime"][:10], home=home, time=out[0]["source"]["localTime"][11:16],
                     # Kiwi dă prețul pentru tot grupul; îl păstrăm per persoană, ca la celelalte surse
                     price_eur=round(to_eur(float(it["price"]["amount"]), "EUR", rates) / passengers(), 2),
                     link="https://www.kiwi.com" + edges[0]["node"]["bookingUrl"],
                     direct=len(out) == 1 and len(back) == 1,
                     return_date=back[0]["source"]["localTime"][:10],
+                    return_time=back[0]["source"]["localTime"][11:16],
                 ))
             time.sleep(0.5)
     log.info("Kiwi: %d oferte dus-întors", len(flights))
@@ -715,7 +719,7 @@ def search_kiwi_oneway(s: requests.Session, rates: dict, names: dict) -> list[Fl
                 carriers = list(dict.fromkeys(seg["carrier"]["name"] for seg in segs))
                 flights.append(Flight(
                     airline=" + ".join(carriers) + " (Kiwi)", origin=home, destination=arrival["code"],
-                    date=segs[0]["source"]["localTime"][:10], home=home,
+                    date=segs[0]["source"]["localTime"][:10], home=home, time=segs[0]["source"]["localTime"][11:16],
                     price_eur=round(to_eur(float(it["price"]["amount"]), "EUR", rates) / passengers(), 2),
                     link="https://www.kiwi.com" + edges[0]["node"]["bookingUrl"],
                     direct=len(segs) == 1,
@@ -804,7 +808,7 @@ def search_polaris(s: requests.Session, rates: dict, names: dict) -> list[Flight
                       for c in economy]
             found.append(Flight(
                 airline="Polaris", origin=f["fromcode"], destination=f["tocode"],
-                date=f["STD"][:10].replace("/", "-"), home="RMO", price_eur=min(prices),
+                date=f["STD"][:10].replace("/", "-"), home="RMO", time=f["STD"][11:16], price_eur=min(prices),
                 link=f["deeplink"], direct=f.get("flighttype") == "Direct",
             ))
         return found
@@ -896,14 +900,14 @@ def cheapest_trips(flights: list[Flight], names: dict) -> list[Trip]:
 WEEKDAYS = ["Lu", "Ma", "Mi", "Jo", "Vi", "Sâ", "Du"]
 
 
-def fmt_date(iso: str) -> str:
+def fmt_date(iso: str, clock: str = "") -> str:
     d = dt.date.fromisoformat(iso)
-    return f"{d:%d.%m} ({WEEKDAYS[d.weekday()]})"
+    return f"{d:%d.%m} ({WEEKDAYS[d.weekday()]})" + (f" {clock}" if clock else "")
 
 
 def leg_line(arrow: str, f: Flight) -> str:
     stop = "" if f.direct else " · cu escală"
-    return (f"   {arrow} {fmt_date(f.date)} · {f.origin} → {f.destination} · {html.escape(f.airline)}{stop} · "
+    return (f"   {arrow} {fmt_date(f.date, f.time)} · {f.origin} → {f.destination} · {html.escape(f.airline)}{stop} · "
             f"€{f.price_eur:.0f} · "
             f"<a href=\"{html.escape(f.link)}\">bilet</a>")
 
@@ -931,8 +935,8 @@ def trip_lines(top: list[Trip], previous: dict) -> list[str]:
                 line += f"\n   🔗 <a href=\"{html.escape(t.link)}\">Rezervă dus-întors</a>"
         else:
             stop = "" if t.out.direct else " · cu escală"
-            line += (f"   🛫 {fmt_date(t.out.date)} · {t.home} → {t.out.airport}\n"
-                     f"   🛬 {fmt_date(t.out.return_date)} · {t.out.airport} → {t.home}\n"
+            line += (f"   🛫 {fmt_date(t.out.date, t.out.time)} · {t.home} → {t.out.airport}\n"
+                     f"   🛬 {fmt_date(t.out.return_date, t.out.return_time)} · {t.out.airport} → {t.home}\n"
                      f"   ✈️ {html.escape(t.out.airline)}{stop}\n"
                      f"   🔗 <a href=\"{html.escape(t.out.link)}\">Rezervă</a>")
         lines.append(line)
