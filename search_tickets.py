@@ -578,7 +578,7 @@ def kiwi_has_direct(s: requests.Session, home: str, dest: str) -> bool:
         },
         "filter": {"transportTypes": ["FLIGHT"], "contentProviders": ["KIWI"], "limit": 1, "maxStopsCount": 0},
         "options": {"sortBy": "PRICE", "currency": "eur", "locale": "en", "market": "md", "partner": "skypicker",
-                    "partnerMarket": "md", "storeSearch": False, "searchStrategy": "REDUCED", "abTestInput": {}},
+                    "partnerMarket": "md", "storeSearch": False, "abTestInput": {}},
     }
     r = s.post("https://api.skypicker.com/umbrella/v2/graphql?featureName=SearchReturnItinerariesQuery",
                json={"query": KIWI_QUERY, "variables": variables},
@@ -616,9 +616,9 @@ def search_kiwi(s: requests.Session, rates: dict, names: dict) -> list[Flight]:
                            "enableThrowAwayTicketing": False, "enableTrueHiddenCity": False,
                            "transportTypes": ["FLIGHT"], "contentProviders": ["KIWI"], "limit": 10,
                            **({"maxStopsCount": 0} if DIRECT_ONLY else {})},
-                "options": {"sortBy": "PRICE", "mergePriceDiffRule": "INCREASED", "currency": "eur",
+                "options": {"sortBy": "PRICE", "currency": "eur",
                             "locale": "en", "market": "md", "partner": "skypicker", "partnerMarket": "md",
-                            "storeSearch": False, "searchStrategy": "REDUCED", "abTestInput": {}},
+                            "storeSearch": False, "abTestInput": {}},
             }
             try:
                 r = s.post("https://api.skypicker.com/umbrella/v2/graphql?featureName=SearchReturnItinerariesQuery",
