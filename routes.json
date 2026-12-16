@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -30,6 +30,12 @@
     "name": "Atena",
     "airports": [
      "ATH"
+    ]
+   },
+   "GYD": {
+    "name": "Baku",
+    "airports": [
+     "GYD"
     ]
    },
    "BCN": {
@@ -147,10 +153,23 @@
      "HER"
     ]
    },
+   "HRG": {
+    "name": "Hurghada",
+    "airports": [
+     "HRG"
+    ]
+   },
    "IST": {
     "name": "Istanbul",
     "airports": [
-     "IST"
+     "IST",
+     "SAW"
+    ]
+   },
+   "ADB": {
+    "name": "Izmir",
+    "airports": [
+     "ADB"
     ]
    },
    "CGN": {
@@ -254,6 +273,12 @@
      "RHO"
     ]
    },
+   "RIX": {
+    "name": "Riga",
+    "airports": [
+     "RIX"
+    ]
+   },
    "RMI": {
     "name": "Rimini",
     "airports": [
@@ -341,6 +366,7 @@
    "WAW": {
     "name": "Varșovia",
     "airports": [
+     "WAW",
      "WMI"
     ]
    },
@@ -376,6 +402,12 @@
    }
   },
   "IAS": {
+   "AYT": {
+    "name": "Antalya",
+    "airports": [
+     "AYT"
+    ]
+   },
    "BCN": {
     "name": "Barcelona",
     "airports": [
@@ -405,6 +437,12 @@
     "name": "Bruxelles",
     "airports": [
      "CRL"
+    ]
+   },
+   "BUH": {
+    "name": "București",
+    "airports": [
+     "OTP"
     ]
    },
    "DTM": {
@@ -493,6 +531,12 @@
      "FCO"
     ]
    },
+   "SSH": {
+    "name": "Sharm El Sheikh",
+    "airports": [
+     "SSH"
+    ]
+   },
    "TLV": {
     "name": "Tel Aviv",
     "airports": [
@@ -516,6 +560,12 @@
     "airports": [
      "TSF",
      "VCE"
+    ]
+   },
+   "VIE": {
+    "name": "Viena",
+    "airports": [
+     "VIE"
     ]
    }
   },
@@ -548,6 +598,12 @@
     "name": "Amman",
     "airports": [
      "AMM"
+    ]
+   },
+   "AMS": {
+    "name": "Amsterdam",
+    "airports": [
+     "AMS"
     ]
    },
    "AYT": {
@@ -728,6 +784,7 @@
    "FRA": {
     "name": "Frankfurt",
     "airports": [
+     "FRA",
      "HHN"
     ]
    },
@@ -759,6 +816,25 @@
     "name": "Heraklion (Crete)",
     "airports": [
      "HER"
+    ]
+   },
+   "HRG": {
+    "name": "Hurghada",
+    "airports": [
+     "HRG"
+    ]
+   },
+   "IST": {
+    "name": "Istanbul",
+    "airports": [
+     "IST",
+     "SAW"
+    ]
+   },
+   "ADB": {
+    "name": "Izmir",
+    "airports": [
+     "ADB"
     ]
    },
    "FKB": {
@@ -877,6 +953,12 @@
      "MXP"
     ]
    },
+   "MUC": {
+    "name": "München",
+    "airports": [
+     "MUC"
+    ]
+   },
    "JMK": {
     "name": "Mykonos",
     "airports": [
@@ -975,6 +1057,12 @@
      "PRG"
     ]
    },
+   "RIX": {
+    "name": "Riga",
+    "airports": [
+     "RIX"
+    ]
+   },
    "ROM": {
     "name": "Roma",
     "airports": [
@@ -998,6 +1086,12 @@
     "name": "Seville",
     "airports": [
      "SVQ"
+    ]
+   },
+   "SSH": {
+    "name": "Sharm El Sheikh",
+    "airports": [
+     "SSH"
     ]
    },
    "JSI": {
@@ -1115,13 +1209,301 @@
     "airports": [
      "ZAZ"
     ]
+   },
+   "ZRH": {
+    "name": "Zürich",
+    "airports": [
+     "ZRH"
+    ]
    }
   },
   "IST": {
+   "AUH": {
+    "name": "Abu Dhabi",
+    "airports": [
+     "AUH"
+    ]
+   },
+   "ABV": {
+    "name": "Abuja",
+    "airports": [
+     "ABV"
+    ]
+   },
+   "ACC": {
+    "name": "Accra",
+    "airports": [
+     "ACC"
+    ]
+   },
+   "ADD": {
+    "name": "Addis Abeba",
+    "airports": [
+     "ADD"
+    ]
+   },
+   "ALG": {
+    "name": "Alger",
+    "airports": [
+     "ALG"
+    ]
+   },
+   "ALA": {
+    "name": "Almaty",
+    "airports": [
+     "ALA"
+    ]
+   },
+   "AMM": {
+    "name": "Amman",
+    "airports": [
+     "AMM"
+    ]
+   },
+   "AMS": {
+    "name": "Amsterdam",
+    "airports": [
+     "AMS"
+    ]
+   },
+   "ASB": {
+    "name": "Așgabat",
+    "airports": [
+     "ASB"
+    ]
+   },
+   "NQZ": {
+    "name": "Astana",
+    "airports": [
+     "NQZ"
+    ]
+   },
+   "ATH": {
+    "name": "Atena",
+    "airports": [
+     "ATH"
+    ]
+   },
+   "ATL": {
+    "name": "Atlanta",
+    "airports": [
+     "ATL"
+    ]
+   },
+   "BGW": {
+    "name": "Bagdad",
+    "airports": [
+     "BGW"
+    ]
+   },
+   "BAH": {
+    "name": "Bahrain",
+    "airports": [
+     "BAH"
+    ]
+   },
+   "GYD": {
+    "name": "Baku",
+    "airports": [
+     "GYD"
+    ]
+   },
+   "BKK": {
+    "name": "Bangkok",
+    "airports": [
+     "BKK"
+    ]
+   },
+   "BCN": {
+    "name": "Barcelona",
+    "airports": [
+     "BCN"
+    ]
+   },
+   "BRI": {
+    "name": "Bari",
+    "airports": [
+     "BRI"
+    ]
+   },
+   "EAP": {
+    "name": "Basel",
+    "airports": [
+     "BSL"
+    ]
+   },
+   "BUS": {
+    "name": "Batumi",
+    "airports": [
+     "BUS"
+    ]
+   },
+   "PEK": {
+    "name": "Beijing",
+    "airports": [
+     "PEK"
+    ]
+   },
+   "BEY": {
+    "name": "Beirut",
+    "airports": [
+     "BEY"
+    ]
+   },
+   "BEG": {
+    "name": "Belgrade",
+    "airports": [
+     "BEG"
+    ]
+   },
+   "BER": {
+    "name": "Berlin Brandenburg",
+    "airports": [
+     "BER"
+    ]
+   },
+   "BIO": {
+    "name": "Bilbao",
+    "airports": [
+     "BIO"
+    ]
+   },
+   "BHX": {
+    "name": "Birmingham",
+    "airports": [
+     "BHX"
+    ]
+   },
+   "BLQ": {
+    "name": "Bologna",
+    "airports": [
+     "BLQ"
+    ]
+   },
+   "BOD": {
+    "name": "Bordeaux",
+    "airports": [
+     "BOD"
+    ]
+   },
+   "BOS": {
+    "name": "Boston",
+    "airports": [
+     "BOS"
+    ]
+   },
+   "BRU": {
+    "name": "Bruxelles",
+    "airports": [
+     "BRU"
+    ]
+   },
+   "BUH": {
+    "name": "București",
+    "airports": [
+     "OTP"
+    ]
+   },
    "BUD": {
     "name": "Budapest",
     "airports": [
      "BUD"
+    ]
+   },
+   "CAI": {
+    "name": "Cairo",
+    "airports": [
+     "CAI"
+    ]
+   },
+   "CUN": {
+    "name": "Cancún",
+    "airports": [
+     "CUN"
+    ]
+   },
+   "CPT": {
+    "name": "Cape Town",
+    "airports": [
+     "CPT"
+    ]
+   },
+   "CCS": {
+    "name": "Caracas",
+    "airports": [
+     "CCS"
+    ]
+   },
+   "CMN": {
+    "name": "Casablanca",
+    "airports": [
+     "CMN"
+    ]
+   },
+   "CTA": {
+    "name": "Catania (Sicily)",
+    "airports": [
+     "CTA"
+    ]
+   },
+   "ORD": {
+    "name": "Chicago",
+    "airports": [
+     "ORD"
+    ]
+   },
+   "MEX": {
+    "name": "Ciudad de Mexic",
+    "airports": [
+     "MEX"
+    ]
+   },
+   "CLJ": {
+    "name": "Cluj-Napoca",
+    "airports": [
+     "CLJ"
+    ]
+   },
+   "CMB": {
+    "name": "Colombo",
+    "airports": [
+     "CMB"
+    ]
+   },
+   "CND": {
+    "name": "Constanța",
+    "airports": [
+     "CND"
+    ]
+   },
+   "CPH": {
+    "name": "Copenhagen",
+    "airports": [
+     "CPH"
+    ]
+   },
+   "DSS": {
+    "name": "Dakar",
+    "airports": [
+     "DSS"
+    ]
+   },
+   "DFW": {
+    "name": "Dallas",
+    "airports": [
+     "DFW"
+    ]
+   },
+   "DMM": {
+    "name": "Dammam",
+    "airports": [
+     "DMM"
+    ]
+   },
+   "DAR": {
+    "name": "Dar es Salaam",
+    "airports": [
+     "DAR"
     ]
    },
    "DEB": {
@@ -1130,25 +1512,790 @@
      "DEB"
     ]
    },
+   "DPS": {
+    "name": "Denpasar (Bali)",
+    "airports": [
+     "DPS"
+    ]
+   },
+   "DAC": {
+    "name": "Dhaka",
+    "airports": [
+     "DAC"
+    ]
+   },
+   "DOH": {
+    "name": "Doha",
+    "airports": [
+     "DOH"
+    ]
+   },
+   "DXB": {
+    "name": "Dubai",
+    "airports": [
+     "DXB"
+    ]
+   },
+   "DUB": {
+    "name": "Dublin",
+    "airports": [
+     "DUB"
+    ]
+   },
+   "DBV": {
+    "name": "Dubrovnik",
+    "airports": [
+     "DBV"
+    ]
+   },
+   "DYU": {
+    "name": "Dushanbe",
+    "airports": [
+     "DYU"
+    ]
+   },
+   "DUS": {
+    "name": "Dusseldorf",
+    "airports": [
+     "DUS"
+    ]
+   },
+   "EDI": {
+    "name": "Edinburgh",
+    "airports": [
+     "EDI"
+    ]
+   },
+   "EBB": {
+    "name": "Entebbe",
+    "airports": [
+     "EBB"
+    ]
+   },
+   "EBL": {
+    "name": "Erbil",
+    "airports": [
+     "EBL"
+    ]
+   },
+   "FRA": {
+    "name": "Frankfurt",
+    "airports": [
+     "FRA"
+    ]
+   },
+   "GDN": {
+    "name": "Gdansk",
+    "airports": [
+     "GDN"
+    ]
+   },
+   "GVA": {
+    "name": "Geneva",
+    "airports": [
+     "GVA"
+    ]
+   },
+   "GOT": {
+    "name": "Gothenburg Landvetter",
+    "airports": [
+     "GOT"
+    ]
+   },
+   "CAN": {
+    "name": "Guangzhou",
+    "airports": [
+     "CAN"
+    ]
+   },
+   "HAM": {
+    "name": "Hamburg",
+    "airports": [
+     "HAM"
+    ]
+   },
+   "HAN": {
+    "name": "Hanoi",
+    "airports": [
+     "HAN"
+    ]
+   },
+   "HEL": {
+    "name": "Helsinki",
+    "airports": [
+     "HEL"
+    ]
+   },
+   "HER": {
+    "name": "Heraklion (Crete)",
+    "airports": [
+     "HER"
+    ]
+   },
+   "SGN": {
+    "name": "Ho Chi Minh City",
+    "airports": [
+     "SGN"
+    ]
+   },
+   "HKG": {
+    "name": "Hong Kong",
+    "airports": [
+     "HKG"
+    ]
+   },
+   "IAH": {
+    "name": "Houston",
+    "airports": [
+     "IAH"
+    ]
+   },
+   "HRG": {
+    "name": "Hurghada",
+    "airports": [
+     "HRG"
+    ]
+   },
    "IAS": {
     "name": "Iași",
     "airports": [
      "IAS"
     ]
    },
+   "ISB": {
+    "name": "Islamabad",
+    "airports": [
+     "ISB"
+    ]
+   },
+   "CGK": {
+    "name": "Jakarta",
+    "airports": [
+     "CGK"
+    ]
+   },
+   "JED": {
+    "name": "Jeddah",
+    "airports": [
+     "JED"
+    ]
+   },
+   "JNB": {
+    "name": "Johannesburg",
+    "airports": [
+     "JNB"
+    ]
+   },
+   "KHI": {
+    "name": "Karachi",
+    "airports": [
+     "KHI"
+    ]
+   },
+   "KTM": {
+    "name": "Kathmandu",
+    "airports": [
+     "KTM"
+    ]
+   },
+   "JRO": {
+    "name": "Kilimanjaro",
+    "airports": [
+     "JRO"
+    ]
+   },
+   "CGN": {
+    "name": "Köln",
+    "airports": [
+     "CGN"
+    ]
+   },
+   "KRK": {
+    "name": "Kraków",
+    "airports": [
+     "KRK"
+    ]
+   },
+   "KUL": {
+    "name": "Kuala Lumpur",
+    "airports": [
+     "KUL"
+    ]
+   },
+   "KWI": {
+    "name": "Kuweit",
+    "airports": [
+     "KWI"
+    ]
+   },
+   "LOS": {
+    "name": "Lagos",
+    "airports": [
+     "LOS"
+    ]
+   },
+   "LHE": {
+    "name": "Lahore",
+    "airports": [
+     "LHE"
+    ]
+   },
+   "LIS": {
+    "name": "Lisbon",
+    "airports": [
+     "LIS"
+    ]
+   },
+   "LJU": {
+    "name": "Ljubljana",
+    "airports": [
+     "LJU"
+    ]
+   },
    "LON": {
     "name": "Londra",
     "airports": [
      "LGW",
-     "LTN"
+     "LHR",
+     "LTN",
+     "STN"
+    ]
+   },
+   "LAX": {
+    "name": "Los Angeles",
+    "airports": [
+     "LAX"
+    ]
+   },
+   "LUX": {
+    "name": "Luxembourg",
+    "airports": [
+     "LUX"
+    ]
+   },
+   "LYS": {
+    "name": "Lyon",
+    "airports": [
+     "LYS"
+    ]
+   },
+   "MAD": {
+    "name": "Madrid",
+    "airports": [
+     "MAD"
+    ]
+   },
+   "AGP": {
+    "name": "Malaga",
+    "airports": [
+     "AGP"
+    ]
+   },
+   "MLE": {
+    "name": "Male",
+    "airports": [
+     "MLE"
+    ]
+   },
+   "MLA": {
+    "name": "Malta",
+    "airports": [
+     "MLA"
+    ]
+   },
+   "MAN": {
+    "name": "Manchester",
+    "airports": [
+     "MAN"
+    ]
+   },
+   "MNL": {
+    "name": "Manila",
+    "airports": [
+     "MNL"
+    ]
+   },
+   "RAK": {
+    "name": "Marrakesh",
+    "airports": [
+     "RAK"
+    ]
+   },
+   "MRS": {
+    "name": "Marseille",
+    "airports": [
+     "MRS"
+    ]
+   },
+   "MRU": {
+    "name": "Mauritius",
+    "airports": [
+     "MRU"
+    ]
+   },
+   "MED": {
+    "name": "Medina",
+    "airports": [
+     "MED"
+    ]
+   },
+   "MIA": {
+    "name": "Miami",
+    "airports": [
+     "MIA"
+    ]
+   },
+   "MIL": {
+    "name": "Milano",
+    "airports": [
+     "MXP"
+    ]
+   },
+   "MBA": {
+    "name": "Mombasa",
+    "airports": [
+     "MBA"
+    ]
+   },
+   "YUL": {
+    "name": "Montreal",
+    "airports": [
+     "YUL"
+    ]
+   },
+   "BOM": {
+    "name": "Mumbai",
+    "airports": [
+     "BOM"
+    ]
+   },
+   "MUC": {
+    "name": "München",
+    "airports": [
+     "MUC"
+    ]
+   },
+   "MCT": {
+    "name": "Muscat",
+    "airports": [
+     "MCT"
+    ]
+   },
+   "NBO": {
+    "name": "Nairobi",
+    "airports": [
+     "NBO"
+    ]
+   },
+   "NAP": {
+    "name": "Naples",
+    "airports": [
+     "NAP"
+    ]
+   },
+   "DEL": {
+    "name": "New Delhi",
+    "airports": [
+     "DEL"
+    ]
+   },
+   "JFK": {
+    "name": "New York",
+    "airports": [
+     "JFK"
+    ]
+   },
+   "EWR": {
+    "name": "Newark",
+    "airports": [
+     "EWR"
+    ]
+   },
+   "NCE": {
+    "name": "Nice",
+    "airports": [
+     "NCE"
+    ]
+   },
+   "INI": {
+    "name": "Niš",
+    "airports": [
+     "INI"
+    ]
+   },
+   "NUE": {
+    "name": "Nuremberg",
+    "airports": [
+     "NUE"
+    ]
+   },
+   "ORN": {
+    "name": "Oran",
+    "airports": [
+     "ORN"
+    ]
+   },
+   "KIX": {
+    "name": "Osaka",
+    "airports": [
+     "KIX"
+    ]
+   },
+   "OSL": {
+    "name": "Oslo",
+    "airports": [
+     "OSL"
+    ]
+   },
+   "PMO": {
+    "name": "Palermo (Sicily)",
+    "airports": [
+     "PMO"
+    ]
+   },
+   "PAR": {
+    "name": "Paris",
+    "airports": [
+     "CDG",
+     "ORY"
+    ]
+   },
+   "HKT": {
+    "name": "Phuket",
+    "airports": [
+     "HKT"
+    ]
+   },
+   "OPO": {
+    "name": "Porto",
+    "airports": [
+     "OPO"
+    ]
+   },
+   "PRG": {
+    "name": "Prague",
+    "airports": [
+     "PRG"
+    ]
+   },
+   "PRN": {
+    "name": "Prishtina",
+    "airports": [
+     "PRN"
+    ]
+   },
+   "RIX": {
+    "name": "Riga",
+    "airports": [
+     "RIX"
+    ]
+   },
+   "RUH": {
+    "name": "Riyadh",
+    "airports": [
+     "RUH"
+    ]
+   },
+   "ROM": {
+    "name": "Roma",
+    "airports": [
+     "FCO"
+    ]
+   },
+   "SZG": {
+    "name": "Salzburg",
+    "airports": [
+     "SZG"
+    ]
+   },
+   "SKD": {
+    "name": "Samarkand",
+    "airports": [
+     "SKD"
+    ]
+   },
+   "SFO": {
+    "name": "San Francisco",
+    "airports": [
+     "SFO"
+    ]
+   },
+   "JTR": {
+    "name": "Santorini",
+    "airports": [
+     "JTR"
+    ]
+   },
+   "GRU": {
+    "name": "São Paulo",
+    "airports": [
+     "GRU"
+    ]
+   },
+   "SJJ": {
+    "name": "Sarajevo",
+    "airports": [
+     "SJJ"
+    ]
+   },
+   "ICN": {
+    "name": "Seul",
+    "airports": [
+     "ICN"
+    ]
+   },
+   "SVQ": {
+    "name": "Seville",
+    "airports": [
+     "SVQ"
+    ]
+   },
+   "SEZ": {
+    "name": "Seychelles",
+    "airports": [
+     "SEZ"
+    ]
+   },
+   "PVG": {
+    "name": "Shanghai",
+    "airports": [
+     "PVG"
+    ]
+   },
+   "SHJ": {
+    "name": "Sharjah",
+    "airports": [
+     "SHJ"
+    ]
+   },
+   "SSH": {
+    "name": "Sharm El Sheikh",
+    "airports": [
+     "SSH"
+    ]
+   },
+   "SIN": {
+    "name": "Singapore",
+    "airports": [
+     "SIN"
+    ]
+   },
+   "SKP": {
+    "name": "Skopje",
+    "airports": [
+     "SKP"
+    ]
+   },
+   "SOF": {
+    "name": "Sofia",
+    "airports": [
+     "SOF"
+    ]
+   },
+   "SPU": {
+    "name": "Split",
+    "airports": [
+     "SPU"
+    ]
+   },
+   "STO": {
+    "name": "Stockholm",
+    "airports": [
+     "ARN"
+    ]
+   },
+   "STR": {
+    "name": "Stuttgart",
+    "airports": [
+     "STR"
+    ]
+   },
+   "TPE": {
+    "name": "Taipei",
+    "airports": [
+     "TPE"
+    ]
+   },
+   "TLL": {
+    "name": "Tallinn",
+    "airports": [
+     "TLL"
+    ]
+   },
+   "TAS": {
+    "name": "Tashkent",
+    "airports": [
+     "TAS"
+    ]
+   },
+   "TBS": {
+    "name": "Tbilisi",
+    "airports": [
+     "TBS"
+    ]
+   },
+   "SKG": {
+    "name": "Thessaloniki",
+    "airports": [
+     "SKG"
+    ]
+   },
+   "TSR": {
+    "name": "Timișoara",
+    "airports": [
+     "TSR"
+    ]
+   },
+   "TIA": {
+    "name": "Tirana",
+    "airports": [
+     "TIA"
+    ]
+   },
+   "TIV": {
+    "name": "Tivat",
+    "airports": [
+     "TIV"
+    ]
+   },
+   "HND": {
+    "name": "Tokyo Haneda",
+    "airports": [
+     "HND"
+    ]
+   },
+   "NRT": {
+    "name": "Tokyo Narita",
+    "airports": [
+     "NRT"
+    ]
+   },
+   "YYZ": {
+    "name": "Toronto",
+    "airports": [
+     "YYZ"
+    ]
+   },
+   "TLS": {
+    "name": "Toulouse",
+    "airports": [
+     "TLS"
+    ]
+   },
+   "TUN": {
+    "name": "Tunis",
+    "airports": [
+     "TUN"
+    ]
+   },
+   "TRN": {
+    "name": "Turin",
+    "airports": [
+     "TRN"
+    ]
+   },
+   "VLC": {
+    "name": "Valencia",
+    "airports": [
+     "VLC"
+    ]
+   },
+   "YVR": {
+    "name": "Vancouver",
+    "airports": [
+     "YVR"
+    ]
+   },
+   "VAR": {
+    "name": "Varna (Black Sea)",
+    "airports": [
+     "VAR"
+    ]
+   },
+   "WAW": {
+    "name": "Varșovia",
+    "airports": [
+     "WAW"
+    ]
+   },
+   "VCE": {
+    "name": "Veneția",
+    "airports": [
+     "VCE"
+    ]
+   },
+   "VIE": {
+    "name": "Viena",
+    "airports": [
+     "VIE"
+    ]
+   },
+   "VNO": {
+    "name": "Vilnius",
+    "airports": [
+     "VNO"
+    ]
+   },
+   "IAD": {
+    "name": "Washington Dulles",
+    "airports": [
+     "IAD"
+    ]
+   },
+   "XIY": {
+    "name": "Xi'an",
+    "airports": [
+     "XIY"
+    ]
+   },
+   "EVN": {
+    "name": "Yerevan",
+    "airports": [
+     "EVN"
+    ]
+   },
+   "ZAG": {
+    "name": "Zagreb",
+    "airports": [
+     "ZAG"
+    ]
+   },
+   "ZNZ": {
+    "name": "Zanzibar",
+    "airports": [
+     "ZNZ"
+    ]
+   },
+   "ZRH": {
+    "name": "Zürich",
+    "airports": [
+     "ZRH"
     ]
    }
   },
   "VRN": {
+   "AMS": {
+    "name": "Amsterdam",
+    "airports": [
+     "AMS"
+    ]
+   },
+   "BCN": {
+    "name": "Barcelona",
+    "airports": [
+     "BCN"
+    ]
+   },
    "BRI": {
     "name": "Bari",
     "airports": [
      "BRI"
+    ]
+   },
+   "BER": {
+    "name": "Berlin Brandenburg",
+    "airports": [
+     "BER"
     ]
    },
    "BHX": {
@@ -1175,6 +2322,12 @@
      "CAG"
     ]
    },
+   "CMN": {
+    "name": "Casablanca",
+    "airports": [
+     "CMN"
+    ]
+   },
    "CTA": {
     "name": "Catania (Sicily)",
     "airports": [
@@ -1193,16 +2346,58 @@
      "CFU"
     ]
    },
+   "DSS": {
+    "name": "Dakar",
+    "airports": [
+     "DSS"
+    ]
+   },
    "DUB": {
     "name": "Dublin",
     "airports": [
      "DUB"
     ]
    },
+   "EDI": {
+    "name": "Edinburgh",
+    "airports": [
+     "EDI"
+    ]
+   },
+   "FRA": {
+    "name": "Frankfurt",
+    "airports": [
+     "FRA"
+    ]
+   },
    "GDN": {
     "name": "Gdansk",
     "airports": [
      "GDN"
+    ]
+   },
+   "HAM": {
+    "name": "Hamburg",
+    "airports": [
+     "HAM"
+    ]
+   },
+   "HEL": {
+    "name": "Helsinki",
+    "airports": [
+     "HEL"
+    ]
+   },
+   "HER": {
+    "name": "Heraklion (Crete)",
+    "airports": [
+     "HER"
+    ]
+   },
+   "CGN": {
+    "name": "Köln",
+    "airports": [
+     "CGN"
     ]
    },
    "KRK": {
@@ -1220,6 +2415,7 @@
    "LON": {
     "name": "Londra",
     "airports": [
+     "LGW",
      "STN"
     ]
    },
@@ -1233,6 +2429,18 @@
     "name": "Manchester",
     "airports": [
      "MAN"
+    ]
+   },
+   "MBA": {
+    "name": "Mombasa",
+    "airports": [
+     "MBA"
+    ]
+   },
+   "MUC": {
+    "name": "München",
+    "airports": [
+     "MUC"
     ]
    },
    "NAP": {
@@ -1253,10 +2461,46 @@
      "PMI"
     ]
    },
+   "PAR": {
+    "name": "Paris",
+    "airports": [
+     "ORY"
+    ]
+   },
    "OPO": {
     "name": "Porto",
     "airports": [
      "OPO"
+    ]
+   },
+   "PRG": {
+    "name": "Prague",
+    "airports": [
+     "PRG"
+    ]
+   },
+   "RIX": {
+    "name": "Riga",
+    "airports": [
+     "RIX"
+    ]
+   },
+   "ROM": {
+    "name": "Roma",
+    "airports": [
+     "FCO"
+    ]
+   },
+   "SVQ": {
+    "name": "Seville",
+    "airports": [
+     "SVQ"
+    ]
+   },
+   "SSH": {
+    "name": "Sharm El Sheikh",
+    "airports": [
+     "SSH"
     ]
    },
    "TIA": {
@@ -1282,6 +2526,12 @@
     "airports": [
      "WAW"
     ]
+   },
+   "ZNZ": {
+    "name": "Zanzibar",
+    "airports": [
+     "ZNZ"
+    ]
    }
   },
   "BLQ": {
@@ -1295,6 +2545,12 @@
     "name": "Alicante",
     "airports": [
      "ALC"
+    ]
+   },
+   "AMS": {
+    "name": "Amsterdam",
+    "airports": [
+     "AMS"
     ]
    },
    "ATH": {
@@ -1315,6 +2571,12 @@
      "BRI"
     ]
    },
+   "BEG": {
+    "name": "Belgrade",
+    "airports": [
+     "BEG"
+    ]
+   },
    "BER": {
     "name": "Berlin Brandenburg",
     "airports": [
@@ -1330,6 +2592,7 @@
    "BRU": {
     "name": "Bruxelles",
     "airports": [
+     "BRU",
      "CRL"
     ]
    },
@@ -1349,6 +2612,12 @@
     "name": "Cagliari",
     "airports": [
      "CAG"
+    ]
+   },
+   "CMN": {
+    "name": "Casablanca",
+    "airports": [
+     "CMN"
     ]
    },
    "CDT": {
@@ -1405,6 +2674,12 @@
      "CRV"
     ]
    },
+   "DXB": {
+    "name": "Dubai",
+    "airports": [
+     "DXB"
+    ]
+   },
    "DUB": {
     "name": "Dublin",
     "airports": [
@@ -1415,6 +2690,12 @@
     "name": "Dusseldorf",
     "airports": [
      "NRN"
+    ]
+   },
+   "DUS": {
+    "name": "Dusseldorf",
+    "airports": [
+     "DUS"
     ]
    },
    "EDI": {
@@ -1435,6 +2716,12 @@
      "FEZ"
     ]
    },
+   "FRA": {
+    "name": "Frankfurt",
+    "airports": [
+     "FRA"
+    ]
+   },
    "FUE": {
     "name": "Fuerteventura (Canary Islands)",
     "airports": [
@@ -1445,6 +2732,12 @@
     "name": "Gran Canaria (Canary Islands)",
     "airports": [
      "LPA"
+    ]
+   },
+   "HEL": {
+    "name": "Helsinki",
+    "airports": [
+     "HEL"
     ]
    },
    "HER": {
@@ -1508,6 +2801,12 @@
      "STN"
     ]
    },
+   "LUX": {
+    "name": "Luxembourg",
+    "airports": [
+     "LUX"
+    ]
+   },
    "MAD": {
     "name": "Madrid",
     "airports": [
@@ -1544,6 +2843,12 @@
      "MAH"
     ]
    },
+   "MUC": {
+    "name": "München",
+    "airports": [
+     "MUC"
+    ]
+   },
    "JMK": {
     "name": "Mykonos",
     "airports": [
@@ -1554,6 +2859,12 @@
     "name": "Olbia (Sardinia)",
     "airports": [
      "OLB"
+    ]
+   },
+   "OSL": {
+    "name": "Oslo",
+    "airports": [
+     "OSL"
     ]
    },
    "PMO": {
@@ -1571,7 +2882,8 @@
    "PAR": {
     "name": "Paris",
     "airports": [
-     "BVA"
+     "BVA",
+     "CDG"
     ]
    },
    "OPO": {
@@ -1604,6 +2916,12 @@
      "RHO"
     ]
    },
+   "ROM": {
+    "name": "Roma",
+    "airports": [
+     "FCO"
+    ]
+   },
    "SDR": {
     "name": "Santander",
     "airports": [
@@ -1614,6 +2932,12 @@
     "name": "Seville",
     "airports": [
      "SVQ"
+    ]
+   },
+   "SSH": {
+    "name": "Sharm El Sheikh",
+    "airports": [
+     "SSH"
     ]
    },
    "SKP": {
@@ -1632,6 +2956,12 @@
     "name": "Stockholm",
     "airports": [
      "ARN"
+    ]
+   },
+   "STR": {
+    "name": "Stuttgart",
+    "airports": [
+     "STR"
     ]
    },
    "SCV": {
@@ -1670,6 +3000,12 @@
      "TPS"
     ]
    },
+   "TUN": {
+    "name": "Tunis",
+    "airports": [
+     "TUN"
+    ]
+   },
    "VLC": {
     "name": "Valencia",
     "airports": [
@@ -1698,6 +3034,12 @@
     "name": "Zadar",
     "airports": [
      "ZAD"
+    ]
+   },
+   "ZRH": {
+    "name": "Zürich",
+    "airports": [
+     "ZRH"
     ]
    }
   },
@@ -1834,6 +3176,18 @@
      "CAG"
     ]
    },
+   "CAI": {
+    "name": "Cairo",
+    "airports": [
+     "CAI"
+    ]
+   },
+   "CMN": {
+    "name": "Casablanca",
+    "airports": [
+     "CMN"
+    ]
+   },
    "CDT": {
     "name": "Castellon (Valencia)",
     "airports": [
@@ -1892,6 +3246,18 @@
     "name": "Crotone",
     "airports": [
      "CRV"
+    ]
+   },
+   "DSS": {
+    "name": "Dakar",
+    "airports": [
+     "DSS"
+    ]
+   },
+   "DXB": {
+    "name": "Dubai",
+    "airports": [
+     "DXB"
     ]
    },
    "DUB": {
@@ -2026,6 +3392,12 @@
      "KRK"
     ]
    },
+   "KWI": {
+    "name": "Kuweit",
+    "airports": [
+     "KWI"
+    ]
+   },
    "SUF": {
     "name": "Lamezia Terme",
     "airports": [
@@ -2155,6 +3527,7 @@
    "OSL": {
     "name": "Oslo",
     "airports": [
+     "OSL",
      "TRF"
     ]
    },
@@ -2272,6 +3645,18 @@
      "SNN"
     ]
    },
+   "SHJ": {
+    "name": "Sharjah",
+    "airports": [
+     "SHJ"
+    ]
+   },
+   "SSH": {
+    "name": "Sharm El Sheikh",
+    "airports": [
+     "SSH"
+    ]
+   },
    "SBZ": {
     "name": "Sibiu",
     "airports": [
@@ -2318,6 +3703,12 @@
     "name": "Targu Mures",
     "airports": [
      "TGM"
+    ]
+   },
+   "TBS": {
+    "name": "Tbilisi",
+    "airports": [
+     "TBS"
     ]
    },
    "TFS": {
@@ -2399,6 +3790,12 @@
      "WRO"
     ]
    },
+   "EVN": {
+    "name": "Yerevan",
+    "airports": [
+     "EVN"
+    ]
+   },
    "ZAD": {
     "name": "Zadar",
     "airports": [
@@ -2425,10 +3822,28 @@
    }
   },
   "MXP": {
+   "AUH": {
+    "name": "Abu Dhabi",
+    "airports": [
+     "AUH"
+    ]
+   },
+   "ADD": {
+    "name": "Addis Abeba",
+    "airports": [
+     "ADD"
+    ]
+   },
    "AGA": {
     "name": "Agadir",
     "airports": [
      "AGA"
+    ]
+   },
+   "ALG": {
+    "name": "Alger",
+    "airports": [
+     "ALG"
     ]
    },
    "AHO": {
@@ -2443,10 +3858,52 @@
      "ALC"
     ]
    },
+   "AMM": {
+    "name": "Amman",
+    "airports": [
+     "AMM"
+    ]
+   },
+   "AMS": {
+    "name": "Amsterdam",
+    "airports": [
+     "AMS"
+    ]
+   },
+   "ASB": {
+    "name": "Așgabat",
+    "airports": [
+     "ASB"
+    ]
+   },
    "ATH": {
     "name": "Atena",
     "airports": [
      "ATH"
+    ]
+   },
+   "ATL": {
+    "name": "Atlanta",
+    "airports": [
+     "ATL"
+    ]
+   },
+   "BAH": {
+    "name": "Bahrain",
+    "airports": [
+     "BAH"
+    ]
+   },
+   "GYD": {
+    "name": "Baku",
+    "airports": [
+     "GYD"
+    ]
+   },
+   "BKK": {
+    "name": "Bangkok",
+    "airports": [
+     "BKK"
     ]
    },
    "BCN": {
@@ -2461,6 +3918,24 @@
      "BRI"
     ]
    },
+   "PEK": {
+    "name": "Beijing",
+    "airports": [
+     "PEK"
+    ]
+   },
+   "BEY": {
+    "name": "Beirut",
+    "airports": [
+     "BEY"
+    ]
+   },
+   "BEG": {
+    "name": "Belgrade",
+    "airports": [
+     "BEG"
+    ]
+   },
    "BER": {
     "name": "Berlin Brandenburg",
     "airports": [
@@ -2471,6 +3946,24 @@
     "name": "Bilbao",
     "airports": [
      "BIO"
+    ]
+   },
+   "BHX": {
+    "name": "Birmingham",
+    "airports": [
+     "BHX"
+    ]
+   },
+   "BOD": {
+    "name": "Bordeaux",
+    "airports": [
+     "BOD"
+    ]
+   },
+   "BOS": {
+    "name": "Boston",
+    "airports": [
+     "BOS"
     ]
    },
    "GHV": {
@@ -2491,6 +3984,12 @@
      "BDS"
     ]
    },
+   "BRU": {
+    "name": "Bruxelles",
+    "airports": [
+     "BRU"
+    ]
+   },
    "BUH": {
     "name": "București",
     "airports": [
@@ -2509,10 +4008,28 @@
      "CAG"
     ]
    },
+   "CAI": {
+    "name": "Cairo",
+    "airports": [
+     "CAI"
+    ]
+   },
    "SPX": {
     "name": "Cairo (Sphinx)",
     "airports": [
      "SPX"
+    ]
+   },
+   "CUN": {
+    "name": "Cancún",
+    "airports": [
+     "CUN"
+    ]
+   },
+   "CMN": {
+    "name": "Casablanca",
+    "airports": [
+     "CMN"
     ]
    },
    "CTA": {
@@ -2527,6 +4044,12 @@
      "RMO"
     ]
    },
+   "MEX": {
+    "name": "Ciudad de Mexic",
+    "airports": [
+     "MEX"
+    ]
+   },
    "CLJ": {
     "name": "Cluj-Napoca",
     "airports": [
@@ -2537,6 +4060,12 @@
     "name": "Comiso (Sicily)",
     "airports": [
      "CIY"
+    ]
+   },
+   "CPH": {
+    "name": "Copenhagen",
+    "airports": [
+     "CPH"
     ]
    },
    "CFU": {
@@ -2551,10 +4080,28 @@
      "CRV"
     ]
    },
+   "DSS": {
+    "name": "Dakar",
+    "airports": [
+     "DSS"
+    ]
+   },
+   "DOH": {
+    "name": "Doha",
+    "airports": [
+     "DOH"
+    ]
+   },
    "DTM": {
     "name": "Dortmund",
     "airports": [
      "DTM"
+    ]
+   },
+   "DXB": {
+    "name": "Dubai",
+    "airports": [
+     "DXB"
     ]
    },
    "DUB": {
@@ -2563,10 +4110,28 @@
      "DUB"
     ]
    },
+   "DBV": {
+    "name": "Dubrovnik",
+    "airports": [
+     "DBV"
+    ]
+   },
+   "DUS": {
+    "name": "Dusseldorf",
+    "airports": [
+     "DUS"
+    ]
+   },
    "EDI": {
     "name": "Edinburgh",
     "airports": [
      "EDI"
+    ]
+   },
+   "FRA": {
+    "name": "Frankfurt",
+    "airports": [
+     "FRA"
     ]
    },
    "FUE": {
@@ -2605,10 +4170,40 @@
      "LPA"
     ]
    },
+   "HAM": {
+    "name": "Hamburg",
+    "airports": [
+     "HAM"
+    ]
+   },
+   "HAN": {
+    "name": "Hanoi",
+    "airports": [
+     "HAN"
+    ]
+   },
+   "HEL": {
+    "name": "Helsinki",
+    "airports": [
+     "HEL"
+    ]
+   },
    "HER": {
     "name": "Heraklion (Crete)",
     "airports": [
      "HER"
+    ]
+   },
+   "HKG": {
+    "name": "Hong Kong",
+    "airports": [
+     "HKG"
+    ]
+   },
+   "HRG": {
+    "name": "Hurghada",
+    "airports": [
+     "HRG"
     ]
    },
    "IAS": {
@@ -2621,6 +4216,12 @@
     "name": "Jeddah",
     "airports": [
      "JED"
+    ]
+   },
+   "CGN": {
+    "name": "Köln",
+    "airports": [
+     "CGN"
     ]
    },
    "KGS": {
@@ -2639,6 +4240,12 @@
     "name": "Kutaisi",
     "airports": [
      "KUT"
+    ]
+   },
+   "KWI": {
+    "name": "Kuweit",
+    "airports": [
+     "KWI"
     ]
    },
    "SUF": {
@@ -2665,11 +4272,30 @@
      "LCA"
     ]
    },
+   "LIS": {
+    "name": "Lisbon",
+    "airports": [
+     "LIS"
+    ]
+   },
    "LON": {
     "name": "Londra",
     "airports": [
+     "LGW",
      "LTN",
      "STN"
+    ]
+   },
+   "LUX": {
+    "name": "Luxembourg",
+    "airports": [
+     "LUX"
+    ]
+   },
+   "LYS": {
+    "name": "Lyon",
+    "airports": [
+     "LYS"
     ]
    },
    "MAD": {
@@ -2682,6 +4308,12 @@
     "name": "Malaga",
     "airports": [
      "AGP"
+    ]
+   },
+   "MLE": {
+    "name": "Male",
+    "airports": [
+     "MLE"
     ]
    },
    "MLA": {
@@ -2708,10 +4340,70 @@
      "RMF"
     ]
    },
+   "MRS": {
+    "name": "Marseille",
+    "airports": [
+     "MRS"
+    ]
+   },
+   "MIA": {
+    "name": "Miami",
+    "airports": [
+     "MIA"
+    ]
+   },
+   "MBA": {
+    "name": "Mombasa",
+    "airports": [
+     "MBA"
+    ]
+   },
+   "YUL": {
+    "name": "Montreal",
+    "airports": [
+     "YUL"
+    ]
+   },
+   "MUC": {
+    "name": "München",
+    "airports": [
+     "MUC"
+    ]
+   },
+   "MCT": {
+    "name": "Muscat",
+    "airports": [
+     "MCT"
+    ]
+   },
    "NAP": {
     "name": "Naples",
     "airports": [
      "NAP"
+    ]
+   },
+   "DEL": {
+    "name": "New Delhi",
+    "airports": [
+     "DEL"
+    ]
+   },
+   "JFK": {
+    "name": "New York",
+    "airports": [
+     "JFK"
+    ]
+   },
+   "EWR": {
+    "name": "Newark",
+    "airports": [
+     "EWR"
+    ]
+   },
+   "NUE": {
+    "name": "Nuremberg",
+    "airports": [
+     "NUE"
     ]
    },
    "OHD": {
@@ -2724,6 +4416,12 @@
     "name": "Olbia (Sardinia)",
     "airports": [
      "OLB"
+    ]
+   },
+   "OSL": {
+    "name": "Oslo",
+    "airports": [
+     "OSL"
     ]
    },
    "PMO": {
@@ -2741,7 +4439,9 @@
    "PAR": {
     "name": "Paris",
     "airports": [
-     "BVA"
+     "BVA",
+     "CDG",
+     "ORY"
     ]
    },
    "PSR": {
@@ -2768,6 +4468,12 @@
      "OPO"
     ]
    },
+   "PRG": {
+    "name": "Prague",
+    "airports": [
+     "PRG"
+    ]
+   },
    "PRN": {
     "name": "Prishtina",
     "airports": [
@@ -2786,6 +4492,18 @@
      "KEF"
     ]
    },
+   "RIX": {
+    "name": "Riga",
+    "airports": [
+     "RIX"
+    ]
+   },
+   "RUH": {
+    "name": "Riyadh",
+    "airports": [
+     "RUH"
+    ]
+   },
    "SDR": {
     "name": "Santander",
     "airports": [
@@ -2798,16 +4516,40 @@
      "JTR"
     ]
    },
+   "GRU": {
+    "name": "São Paulo",
+    "airports": [
+     "GRU"
+    ]
+   },
+   "ICN": {
+    "name": "Seul",
+    "airports": [
+     "ICN"
+    ]
+   },
    "SVQ": {
     "name": "Seville",
     "airports": [
      "SVQ"
     ]
    },
+   "PVG": {
+    "name": "Shanghai",
+    "airports": [
+     "PVG"
+    ]
+   },
    "SSH": {
     "name": "Sharm El Sheikh",
     "airports": [
      "SSH"
+    ]
+   },
+   "SIN": {
+    "name": "Singapore",
+    "airports": [
+     "SIN"
     ]
    },
    "JSI": {
@@ -2822,16 +4564,58 @@
      "SKP"
     ]
    },
+   "SOF": {
+    "name": "Sofia",
+    "airports": [
+     "SOF"
+    ]
+   },
+   "SPU": {
+    "name": "Split",
+    "airports": [
+     "SPU"
+    ]
+   },
+   "STO": {
+    "name": "Stockholm",
+    "airports": [
+     "ARN"
+    ]
+   },
+   "STR": {
+    "name": "Stuttgart",
+    "airports": [
+     "STR"
+    ]
+   },
    "SCV": {
     "name": "Suceava",
     "airports": [
      "SCV"
     ]
    },
+   "TPE": {
+    "name": "Taipei",
+    "airports": [
+     "TPE"
+    ]
+   },
    "TLL": {
     "name": "Tallinn",
     "airports": [
      "TLL"
+    ]
+   },
+   "TAS": {
+    "name": "Tashkent",
+    "airports": [
+     "TAS"
+    ]
+   },
+   "TBS": {
+    "name": "Tbilisi",
+    "airports": [
+     "TBS"
     ]
    },
    "TLV": {
@@ -2846,10 +4630,28 @@
      "TFS"
     ]
    },
+   "SKG": {
+    "name": "Thessaloniki",
+    "airports": [
+     "SKG"
+    ]
+   },
    "TIA": {
     "name": "Tirana",
     "airports": [
      "TIA"
+    ]
+   },
+   "HND": {
+    "name": "Tokyo Haneda",
+    "airports": [
+     "HND"
+    ]
+   },
+   "TLS": {
+    "name": "Toulouse",
+    "airports": [
+     "TLS"
     ]
    },
    "TPS": {
@@ -2862,6 +4664,12 @@
     "name": "Tromso",
     "airports": [
      "TOS"
+    ]
+   },
+   "TUN": {
+    "name": "Tunis",
+    "airports": [
+     "TUN"
     ]
    },
    "VLC": {
@@ -2889,6 +4697,12 @@
      "VNO"
     ]
    },
+   "XIY": {
+    "name": "Xi'an",
+    "airports": [
+     "XIY"
+    ]
+   },
    "EVN": {
     "name": "Yerevan",
     "airports": [
@@ -2907,10 +4721,22 @@
      "ZTH"
     ]
    },
+   "ZNZ": {
+    "name": "Zanzibar",
+    "airports": [
+     "ZNZ"
+    ]
+   },
    "ZAZ": {
     "name": "Zaragoza",
     "airports": [
      "ZAZ"
+    ]
+   },
+   "ZRH": {
+    "name": "Zürich",
+    "airports": [
+     "ZRH"
     ]
    }
   }
