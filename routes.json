@@ -1,5 +1,5 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -60,6 +60,12 @@
     "name": "Berlin Brandenburg",
     "airports": [
      "BER"
+    ]
+   },
+   "BJV": {
+    "name": "Bodrum",
+    "airports": [
+     "BJV"
     ]
    },
    "BLQ": {
@@ -164,12 +170,6 @@
     "airports": [
      "IST",
      "SAW"
-    ]
-   },
-   "ADB": {
-    "name": "Izmir",
-    "airports": [
-     "ADB"
     ]
    },
    "CGN": {
@@ -2686,16 +2686,16 @@
      "DUB"
     ]
    },
-   "NRN": {
-    "name": "Dusseldorf",
-    "airports": [
-     "NRN"
-    ]
-   },
    "DUS": {
     "name": "Dusseldorf",
     "airports": [
      "DUS"
+    ]
+   },
+   "NRN": {
+    "name": "Dusseldorf",
+    "airports": [
+     "NRN"
     ]
    },
    "EDI": {
