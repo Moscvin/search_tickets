@@ -1,5 +1,5 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -60,12 +60,6 @@
     "name": "Berlin Brandenburg",
     "airports": [
      "BER"
-    ]
-   },
-   "BJV": {
-    "name": "Bodrum",
-    "airports": [
-     "BJV"
     ]
    },
    "BLQ": {
@@ -461,6 +455,12 @@
     "name": "Eindhoven",
     "airports": [
      "EIN"
+    ]
+   },
+   "HRG": {
+    "name": "Hurghada",
+    "airports": [
+     "HRG"
     ]
    },
    "IST": {
@@ -1416,12 +1416,6 @@
      "CAI"
     ]
    },
-   "CUN": {
-    "name": "Cancún",
-    "airports": [
-     "CUN"
-    ]
-   },
    "CPT": {
     "name": "Cape Town",
     "airports": [
@@ -2298,6 +2292,12 @@
      "BER"
     ]
    },
+   "BIO": {
+    "name": "Bilbao",
+    "airports": [
+     "BIO"
+    ]
+   },
    "BHX": {
     "name": "Birmingham",
     "airports": [
@@ -2686,16 +2686,16 @@
      "DUB"
     ]
    },
-   "DUS": {
-    "name": "Dusseldorf",
-    "airports": [
-     "DUS"
-    ]
-   },
    "NRN": {
     "name": "Dusseldorf",
     "airports": [
      "NRN"
+    ]
+   },
+   "DUS": {
+    "name": "Dusseldorf",
+    "airports": [
+     "DUS"
     ]
    },
    "EDI": {
@@ -4018,12 +4018,6 @@
     "name": "Cairo (Sphinx)",
     "airports": [
      "SPX"
-    ]
-   },
-   "CUN": {
-    "name": "Cancún",
-    "airports": [
-     "CUN"
     ]
    },
    "CMN": {
