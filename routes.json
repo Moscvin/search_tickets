@@ -1,5 +1,5 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -2298,6 +2298,12 @@
      "BER"
     ]
    },
+   "BIO": {
+    "name": "Bilbao",
+    "airports": [
+     "BIO"
+    ]
+   },
    "BHX": {
     "name": "Birmingham",
     "airports": [
@@ -2686,16 +2692,16 @@
      "DUB"
     ]
    },
-   "DUS": {
-    "name": "Dusseldorf",
-    "airports": [
-     "DUS"
-    ]
-   },
    "NRN": {
     "name": "Dusseldorf",
     "airports": [
      "NRN"
+    ]
+   },
+   "DUS": {
+    "name": "Dusseldorf",
+    "airports": [
+     "DUS"
     ]
    },
    "EDI": {
