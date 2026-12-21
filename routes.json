@@ -1,5 +1,5 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -60,6 +60,12 @@
     "name": "Berlin Brandenburg",
     "airports": [
      "BER"
+    ]
+   },
+   "BJV": {
+    "name": "Bodrum",
+    "airports": [
+     "BJV"
     ]
    },
    "BLQ": {
@@ -455,12 +461,6 @@
     "name": "Eindhoven",
     "airports": [
      "EIN"
-    ]
-   },
-   "HRG": {
-    "name": "Hurghada",
-    "airports": [
-     "HRG"
     ]
    },
    "IST": {
@@ -2453,6 +2453,12 @@
     "name": "Naples",
     "airports": [
      "NAP"
+    ]
+   },
+   "OSL": {
+    "name": "Oslo",
+    "airports": [
+     "OSL"
     ]
    },
    "PMO": {
