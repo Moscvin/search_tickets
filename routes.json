@@ -1,5 +1,5 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -60,6 +60,12 @@
     "name": "Berlin Brandenburg",
     "airports": [
      "BER"
+    ]
+   },
+   "BJV": {
+    "name": "Bodrum",
+    "airports": [
+     "BJV"
     ]
    },
    "BLQ": {
@@ -2489,6 +2495,7 @@
    "PAR": {
     "name": "Paris",
     "airports": [
+     "CDG",
      "ORY"
     ]
    },
@@ -3375,6 +3382,12 @@
      "IBZ"
     ]
    },
+   "AOK": {
+    "name": "Karpathos",
+    "airports": [
+     "AOK"
+    ]
+   },
    "KTW": {
     "name": "Katowice",
     "airports": [
@@ -4169,6 +4182,12 @@
     "name": "Gdansk",
     "airports": [
      "GDN"
+    ]
+   },
+   "GVA": {
+    "name": "Geneva",
+    "airports": [
+     "GVA"
     ]
    },
    "GLA": {
