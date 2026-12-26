@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -2317,12 +2317,6 @@
      "BER"
     ]
    },
-   "BIO": {
-    "name": "Bilbao",
-    "airports": [
-     "BIO"
-    ]
-   },
    "BHX": {
     "name": "Birmingham",
     "airports": [
@@ -3914,12 +3908,6 @@
      "ATH"
     ]
    },
-   "ATL": {
-    "name": "Atlanta",
-    "airports": [
-     "ATL"
-    ]
-   },
    "BAH": {
     "name": "Bahrain",
     "airports": [
@@ -4178,6 +4166,12 @@
      "GDN"
     ]
    },
+   "GVA": {
+    "name": "Geneva",
+    "airports": [
+     "GVA"
+    ]
+   },
    "GLA": {
     "name": "Glasgow",
     "airports": [
@@ -4424,6 +4418,12 @@
     "name": "Newark",
     "airports": [
      "EWR"
+    ]
+   },
+   "NCE": {
+    "name": "Nice",
+    "airports": [
+     "NCE"
     ]
    },
    "NUE": {
