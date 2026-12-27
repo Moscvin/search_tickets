@@ -1,5 +1,5 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -60,6 +60,12 @@
     "name": "Berlin Brandenburg",
     "airports": [
      "BER"
+    ]
+   },
+   "BJV": {
+    "name": "Bodrum",
+    "airports": [
+     "BJV"
     ]
    },
    "BLQ": {
@@ -480,6 +486,12 @@
     "name": "Eindhoven",
     "airports": [
      "EIN"
+    ]
+   },
+   "HRG": {
+    "name": "Hurghada",
+    "airports": [
+     "HRG"
     ]
    },
    "IST": {
@@ -2317,6 +2329,12 @@
      "BER"
     ]
    },
+   "BIO": {
+    "name": "Bilbao",
+    "airports": [
+     "BIO"
+    ]
+   },
    "BHX": {
     "name": "Birmingham",
     "airports": [
@@ -2489,7 +2507,6 @@
    "PAR": {
     "name": "Paris",
     "airports": [
-     "CDG",
      "ORY"
     ]
    },
@@ -2497,12 +2514,6 @@
     "name": "Porto",
     "airports": [
      "OPO"
-    ]
-   },
-   "PRG": {
-    "name": "Prague",
-    "airports": [
-     "PRG"
     ]
    },
    "RIX": {
@@ -2712,16 +2723,16 @@
      "DUB"
     ]
    },
-   "DUS": {
-    "name": "Dusseldorf",
-    "airports": [
-     "DUS"
-    ]
-   },
    "NRN": {
     "name": "Dusseldorf",
     "airports": [
      "NRN"
+    ]
+   },
+   "DUS": {
+    "name": "Dusseldorf",
+    "airports": [
+     "DUS"
     ]
    },
    "EDI": {
@@ -3908,6 +3919,12 @@
      "ATH"
     ]
    },
+   "ATL": {
+    "name": "Atlanta",
+    "airports": [
+     "ATL"
+    ]
+   },
    "BAH": {
     "name": "Bahrain",
     "airports": [
@@ -4038,6 +4055,12 @@
     "name": "Cairo (Sphinx)",
     "airports": [
      "SPX"
+    ]
+   },
+   "CUN": {
+    "name": "Cancún",
+    "airports": [
+     "CUN"
     ]
    },
    "CMN": {
