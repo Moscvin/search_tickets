@@ -1,5 +1,5 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -421,12 +421,6 @@
    }
   },
   "IAS": {
-   "AYT": {
-    "name": "Antalya",
-    "airports": [
-     "AYT"
-    ]
-   },
    "BCN": {
     "name": "Barcelona",
     "airports": [
@@ -2305,6 +2299,12 @@
      "AMS"
     ]
    },
+   "ATH": {
+    "name": "Atena",
+    "airports": [
+     "ATH"
+    ]
+   },
    "BCN": {
     "name": "Barcelona",
     "airports": [
@@ -2711,16 +2711,16 @@
      "DUB"
     ]
    },
-   "DUS": {
-    "name": "Dusseldorf",
-    "airports": [
-     "DUS"
-    ]
-   },
    "NRN": {
     "name": "Dusseldorf",
     "airports": [
      "NRN"
+    ]
+   },
+   "DUS": {
+    "name": "Dusseldorf",
+    "airports": [
+     "DUS"
     ]
    },
    "EDI": {
