@@ -1,5 +1,5 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -474,12 +474,6 @@
     "name": "Eindhoven",
     "airports": [
      "EIN"
-    ]
-   },
-   "HRG": {
-    "name": "Hurghada",
-    "airports": [
-     "HRG"
     ]
    },
    "IST": {
@@ -2495,6 +2489,7 @@
    "PAR": {
     "name": "Paris",
     "airports": [
+     "CDG",
      "ORY"
     ]
    },
@@ -2711,16 +2706,16 @@
      "DUB"
     ]
    },
-   "NRN": {
-    "name": "Dusseldorf",
-    "airports": [
-     "NRN"
-    ]
-   },
    "DUS": {
     "name": "Dusseldorf",
     "airports": [
      "DUS"
+    ]
+   },
+   "NRN": {
+    "name": "Dusseldorf",
+    "airports": [
+     "NRN"
     ]
    },
    "EDI": {
