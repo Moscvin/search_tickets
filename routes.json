@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -421,6 +421,12 @@
    }
   },
   "IAS": {
+   "AYT": {
+    "name": "Antalya",
+    "airports": [
+     "AYT"
+    ]
+   },
    "BCN": {
     "name": "Barcelona",
     "airports": [
@@ -542,12 +548,6 @@
     "airports": [
      "CIA",
      "FCO"
-    ]
-   },
-   "SSH": {
-    "name": "Sharm El Sheikh",
-    "airports": [
-     "SSH"
     ]
    },
    "TLV": {
@@ -2706,16 +2706,16 @@
      "DUB"
     ]
    },
-   "DUS": {
-    "name": "Dusseldorf",
-    "airports": [
-     "DUS"
-    ]
-   },
    "NRN": {
     "name": "Dusseldorf",
     "airports": [
      "NRN"
+    ]
+   },
+   "DUS": {
+    "name": "Dusseldorf",
+    "airports": [
+     "DUS"
     ]
    },
    "EDI": {
@@ -3368,6 +3368,12 @@
     "name": "Ibiza",
     "airports": [
      "IBZ"
+    ]
+   },
+   "AOK": {
+    "name": "Karpathos",
+    "airports": [
+     "AOK"
     ]
    },
    "KTW": {
@@ -4038,12 +4044,6 @@
     "name": "Cairo (Sphinx)",
     "airports": [
      "SPX"
-    ]
-   },
-   "CUN": {
-    "name": "Cancún",
-    "airports": [
-     "CUN"
     ]
    },
    "CMN": {
