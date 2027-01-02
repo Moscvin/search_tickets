@@ -1,5 +1,5 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "catalog": {
   "RMO": {
    "ALC": {
@@ -427,12 +427,6 @@
    }
   },
   "IAS": {
-   "AYT": {
-    "name": "Antalya",
-    "airports": [
-     "AYT"
-    ]
-   },
    "BCN": {
     "name": "Barcelona",
     "airports": [
@@ -2495,7 +2489,6 @@
    "PAR": {
     "name": "Paris",
     "airports": [
-     "CDG",
      "ORY"
     ]
    },
@@ -2712,16 +2705,16 @@
      "DUB"
     ]
    },
-   "NRN": {
-    "name": "Dusseldorf",
-    "airports": [
-     "NRN"
-    ]
-   },
    "DUS": {
     "name": "Dusseldorf",
     "airports": [
      "DUS"
+    ]
+   },
+   "NRN": {
+    "name": "Dusseldorf",
+    "airports": [
+     "NRN"
     ]
    },
    "EDI": {
@@ -3374,12 +3367,6 @@
     "name": "Ibiza",
     "airports": [
      "IBZ"
-    ]
-   },
-   "AOK": {
-    "name": "Karpathos",
-    "airports": [
-     "AOK"
     ]
    },
    "KTW": {
